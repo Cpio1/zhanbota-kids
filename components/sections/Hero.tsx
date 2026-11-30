@@ -158,8 +158,8 @@ export function Hero({ image, video }: { image: ImageAsset | null; video: VideoA
         {/* Фото / видео + маскот */}
         <motion.div
           className="relative mx-auto w-full max-w-[420px] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none"
-          initial={{ opacity: 0, scale: 0.92, rotate: -2 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
+          initial={{ scale: 0.92, rotate: -2 }}
+          animate={{ scale: 1, rotate: 0 }}
           transition={{ duration: 0.9, delay: 0.15, ease }}
         >
           <div className="relative mx-auto aspect-[1/0.92] w-[88%] lg:w-auto lg:h-[min(58vh,500px)] lg:max-w-full">
@@ -174,7 +174,6 @@ export function Hero({ image, video }: { image: ImageAsset | null; video: VideoA
           <Mascot
             slot="hero"
             alt={t.hero.mascotAlt}
-            delay={0.55}
             className="absolute -bottom-[4%] -left-[2%] z-10 w-[34%] max-w-[150px] lg:-bottom-[6%] lg:-left-[14%] lg:w-[clamp(110px,24vh,190px)] lg:max-w-none"
           />
         </motion.div>
