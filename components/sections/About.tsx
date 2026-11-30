@@ -48,8 +48,9 @@ export function About({ photo }: { photo: ImageAsset | null }) {
         </div>
 
         {/* Фото в «цветочной» рамке + маскот */}
-        <Reveal className="relative mx-auto w-full max-w-[340px] lg:max-w-[min(100%,58vh)]">
-          <div className="relative aspect-[0.92/1]">
+        <div className="relative mx-auto w-full max-w-[340px] lg:max-w-[min(100%,58vh)]">
+          {/* Reveal — только для фото: маскот вне его, чтобы не скрываться opacity: 0 до прокрутки */}
+          <Reveal className="relative aspect-[0.92/1]">
             <div className="clip-drop absolute -left-[6%] -top-[4%] h-[104%] w-[96%] rotate-[-8deg] bg-peach-soft" aria-hidden="true" />
             <div className="clip-arch absolute inset-[4%] overflow-hidden bg-cream shadow-xl">
               {photo ? (
@@ -68,13 +69,13 @@ export function About({ photo }: { photo: ImageAsset | null }) {
             <div className="pointer-events-none absolute inset-[4%] clip-arch shadow-[inset_0_0_0_6px_rgba(255,255,255,0.7)]" aria-hidden="true" />
             <Flower className="absolute -right-[2%] top-[6%] w-[14%] animate-sway" petal="#67c8c7" />
             <Butterfly className="absolute -left-[4%] top-[34%] w-[12%] animate-bob" a="#f5b041" b="#8ccb87" />
-          </div>
+          </Reveal>
           <Mascot
             slot="about"
             alt={t.about.mascotAlt}
             className="absolute -bottom-[8%] -right-[10%] w-[40%] max-w-[150px] lg:-right-[16%] lg:w-[clamp(100px,21vh,170px)] lg:max-w-none"
           />
-        </Reveal>
+        </div>
 
         <div>
           <div className="hidden lg:block">

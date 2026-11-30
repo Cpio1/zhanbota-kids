@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import { motion } from "framer-motion";
 import { preload } from "react-dom";
 import { CamelSvg, type Pose } from "./CamelSvg";
 
@@ -26,53 +25,35 @@ export function MascotProvider({ files, children }: { files: Partial<Record<Masc
 
 /**
  * Верблюжонок «Жанбота». Если в public/images/mascots есть <slot>.png — показывается PNG,
- * иначе аккуратный SVG того же персонажа. Появление — squash & stretch с лёгким «отскоком»
- * (кроме маскота первого экрана — он виден сразу).
+ * иначе аккуратный SVG того же персонажа.
+ * Маскот всегда виден с первого кадра во всех разделах: без opacity: 0, задержек, whileInView
+ * и IntersectionObserver — иначе в статическом HTML он скрыт до гидратации/прокрутки.
+ * Живые движения (покачивание, дыхание, моргание, лапки) — CSS-анимации без изменения прозрачности.
  */
-export function Mascot({ slot, alt, className = "", delay = 0.1 }: { slot: MascotSlot; alt: string; className?: string; delay?: number }) {
+export function Mascot({ slot, alt, className = "" }: { slot: MascotSlot; alt: string; className?: string }) {
   const files = useContext(MascotFiles);
   const src = files[slot];
-  // Маскот первого экрана виден с первого кадра: без opacity: 0, задержки и whileInView,
-  // иначе в статическом HTML он скрыт до гидратации React.
-  const instant = slot === "hero";
-  if (instant && src) preload(src, { as: "image", fetchPriority: "high" });
-
-  const body = (
-    <div className="animate-bob">
-      {src ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={alt}
-          loading={instant ? "eager" : "lazy"}
-          fetchPriority={instant ? "high" : "auto"}
-          decoding={instant ? "sync" : "async"}
-          className="h-auto w-full object-contain"
-        />
-      ) : (
-        <CamelSvg pose={POSE_BY_SLOT[slot]} title={alt} className="h-auto w-full overflow-visible" />
-      )}
-    </div>
-  );
-
-  if (instant) {
-    return (
-      <div className={`pointer-events-none select-none ${className}`} style={{ transformOrigin: "50% 100%" }}>
-        {body}
-      </div>
-    );
-  }
+  const isHero = slot === "hero";
+  // Предзагрузка PNG всех разделов: картинка готова до того, как раздел появится на экране.
+  if (src) preload(src, { as: "image", fetchPriority: isHero ? "high" : "low" });
 
   return (
-    <motion.div
-      className={`pointer-events-none select-none ${className}`}
-      style={{ transformOrigin: "50% 100%" }}
-      initial={{ opacity: 0, y: 28, scaleX: 1.12, scaleY: 0.78 }}
-      whileInView={{ opacity: 1, y: [28, -10, 0], scaleX: [1.12, 0.94, 1], scaleY: [0.78, 1.08, 1] }}
-      viewport={{ once: true, amount: 0.4 }}
-      transition={{ duration: 0.9, delay, times: [0, 0.6, 1], ease: [0.34, 1.3, 0.64, 1] }}
-    >
-      {body}
-    </motion.div>
+    <div className={`pointer-events-none select-none ${className}`} style={{ transformOrigin: "50% 100%" }}>
+      <div className="animate-bob">
+        {src ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={src}
+            alt={alt}
+            loading="eager"
+            fetchPriority={isHero ? "high" : "auto"}
+            decoding={isHero ? "sync" : "async"}
+            className="h-auto w-full object-contain"
+          />
+        ) : (
+          <CamelSvg pose={POSE_BY_SLOT[slot]} title={alt} className="h-auto w-full overflow-visible" />
+        )}
+      </div>
+    </div>
   );
 }
