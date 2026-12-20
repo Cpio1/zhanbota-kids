@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useMemo, useState } from "react";
 import { MotionConfig } from "framer-motion";
+import { A11yProvider, useA11y } from "./a11y";
 
 /** Общее состояние интерфейса: открыто ли мобильное меню или lightbox (чтобы скрывать кнопку WhatsApp). */
 interface UiValue {
@@ -17,12 +18,22 @@ export function UiProvider({ children }: { children: React.ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const value = useMemo(() => ({ menuOpen, setMenuOpen, lightboxOpen, setLightboxOpen }), [menuOpen, lightboxOpen]);
-  // reducedMotion="user": при «Уменьшить движение» Framer Motion отключает перемещения и масштаб, оставляя плавное появление.
   return (
     <UiContext.Provider value={value}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <A11yProvider>
+        <Motion>{children}</Motion>
+      </A11yProvider>
     </UiContext.Provider>
   );
+}
+
+/**
+ * reducedMotion="user": при «Уменьшить движение» Framer Motion отключает перемещения и масштаб, оставляя плавное появление.
+ * В версии для слабовидящих анимации отключены всегда (CSS дополнительно убирает переходы и прозрачность).
+ */
+function Motion({ children }: { children: React.ReactNode }) {
+  const { settings } = useA11y();
+  return <MotionConfig reducedMotion={settings.on ? "always" : "user"}>{children}</MotionConfig>;
 }
 
 export function useUi(): UiValue {

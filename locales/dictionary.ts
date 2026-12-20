@@ -1,6 +1,7 @@
 import type { Lang } from "@/lib/site";
+import { PARENTS } from "./parents";
 
-export type SectionId = "about" | "groups" | "nutrition" | "gallery" | "documents" | "contacts";
+export type SectionId = "about" | "groups" | "nutrition" | "gallery" | "parents" | "documents" | "contacts";
 export type DocCategoryId = "registration" | "charter" | "permits" | "contracts" | "other";
 
 const kk = {
@@ -15,6 +16,7 @@ const kk = {
     groups: "Топтар",
     nutrition: "Тамақтану",
     gallery: "Галерея",
+    parents: "Ата-аналарға",
     documents: "Құжаттар",
     contacts: "Байланыс",
   } satisfies Record<SectionId, string>,
@@ -102,6 +104,23 @@ const kk = {
     fullscreen: "Толық экран",
     exitFullscreen: "Толық экраннан шығу",
   },
+  parents: PARENTS.kk,
+  a11y: {
+    button: "Нашар көретіндерге арналған нұсқа",
+    buttonShort: "Нашар көретіндерге",
+    panel: "Нашар көретіндерге арналған нұсқаның баптаулары",
+    font: "Қаріп өлшемі",
+    scheme: "Түс схемасы",
+    schemes: { bw: "Ақ фонда қара", wb: "Қара фонда ақ", blue: "Көк", yellow: "Сары" },
+    schemesShort: { bw: "А/Қ", wb: "Қ/А", blue: "Көк", yellow: "Сары" },
+    images: "Суреттер",
+    imagesOn: "Суреттер: қосулы",
+    imagesOff: "Суреттер: өшірулі",
+    spacing: "Жол аралығы",
+    spacings: { normal: "Қалыпты", md: "Орташа", lg: "Үлкен" },
+    reset: "Кәдімгі нұсқа",
+    collapse: "Панельді жасыру",
+  },
   galleryPage: {
     metaTitle: "Фотогалерея — «Жанбота» балабақшасы",
     metaDescription: "«Жанбота» балабақшасының фотосуреттері: сабақтар, шығармашылық, мерекелер және балабақша іші.",
@@ -187,6 +206,7 @@ const ru: Dictionary = {
     groups: "Группы",
     nutrition: "Питание",
     gallery: "Галерея",
+    parents: "Родителям",
     documents: "Документы",
     contacts: "Контакты",
   },
@@ -273,6 +293,23 @@ const ru: Dictionary = {
     mascotAlt: "Верблюжонок держит фотоаппарат",
     fullscreen: "Во весь экран",
     exitFullscreen: "Выйти из полноэкранного режима",
+  },
+  parents: PARENTS.ru,
+  a11y: {
+    button: "Версия для слабовидящих",
+    buttonShort: "Для слабовидящих",
+    panel: "Настройки версии для слабовидящих",
+    font: "Размер шрифта",
+    scheme: "Цветовая схема",
+    schemes: { bw: "Чёрный на белом", wb: "Белый на чёрном", blue: "Синяя", yellow: "Жёлтая" },
+    schemesShort: { bw: "Ч/Б", wb: "Б/Ч", blue: "Синяя", yellow: "Жёлтая" },
+    images: "Изображения",
+    imagesOn: "Фото: вкл",
+    imagesOff: "Фото: выкл",
+    spacing: "Интервал",
+    spacings: { normal: "Обычный", md: "Средний", lg: "Большой" },
+    reset: "Обычная версия сайта",
+    collapse: "Свернуть панель",
   },
   galleryPage: {
     metaTitle: "Фотогалерея — детский сад «Жанбота»",

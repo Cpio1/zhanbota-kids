@@ -10,6 +10,7 @@ import { About } from "@/components/sections/About";
 import { Groups } from "@/components/sections/Groups";
 import { Nutrition } from "@/components/sections/Nutrition";
 import { Gallery } from "@/components/sections/Gallery";
+import { Parents } from "@/components/sections/Parents";
 import { Documents } from "@/components/sections/Documents";
 import { Contacts } from "@/components/sections/Contacts";
 import { Footer } from "@/components/Footer";
@@ -37,6 +38,7 @@ export default function Page() {
             <Groups />
             <Nutrition photo={mealPhoto} />
             <Gallery photos={gallery} />
+            <Parents />
             <Documents />
             <Contacts />
           </main>

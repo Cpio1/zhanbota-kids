@@ -4,7 +4,7 @@
  * Когда появятся PNG в public/images/mascots — они автоматически заменят эти SVG.
  */
 
-export type Pose = "greet" | "wave" | "blocks" | "fruits" | "camera" | "book" | "phone";
+export type Pose = "greet" | "wave" | "blocks" | "fruits" | "camera" | "book" | "phone" | "heart";
 
 const C = {
   body: "#EDC48C",
@@ -36,6 +36,7 @@ const POSES: Record<Pose, { l: Arm; r: Arm; gaze: number }> = {
   camera: { l: { a: -56 }, r: { a: 50 }, gaze: 0 },
   book: { l: { a: -44 }, r: { a: 40 }, gaze: 3 },
   phone: { l: { a: -28 }, r: { a: -96 }, gaze: 0 },
+  heart: { l: { a: -52 }, r: { a: 46 }, gaze: 0 },
 };
 
 function ArmShape({ shoulder, arm, id }: { shoulder: { x: number; y: number }; arm: Arm; id: string }) {
@@ -108,6 +109,23 @@ function Prop({ pose }: { pose: Pose }) {
           <ellipse cx="92" cy="171" rx="26" ry="4.5" fill="none" stroke={C.scarf} strokeOpacity="0.35" strokeWidth="2" />
         </g>
       );
+    case "heart":
+      // Большое сердечко в лапках (раздел «Ата-аналарға»): мягко покачивается, рядом искорка.
+      return (
+        <g>
+          <g className="camel-pin">
+            <path
+              d="M88 182 C70 170 60 160 60 149 C60 140 67 134 75 134 C81 134 85 137 88 142 C91 137 95 134 101 134 C109 134 116 140 116 149 C116 160 106 170 88 182 Z"
+              fill="#E99560"
+              stroke="#BF6B37"
+              strokeWidth="2.2"
+              strokeLinejoin="round"
+            />
+            <path d="M70 146 q2 -6 8 -6" stroke="#fff" strokeOpacity="0.7" strokeWidth="3" fill="none" strokeLinecap="round" />
+          </g>
+          <path d="M124 132 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z" fill="#F5B041" className="camel-flash" />
+        </g>
+      );
     case "camera":
       return (
         <g>
@@ -165,7 +183,7 @@ function Prop({ pose }: { pose: Pose }) {
 export function CamelSvg({ pose, className = "", title }: { pose: Pose; className?: string; title?: string }) {
   const p = POSES[pose];
   // Предметы, которые держат перед собой — рисуются поверх лапок, остальные — после тела.
-  const propInFront = pose === "fruits" || pose === "camera" || pose === "book" || pose === "phone";
+  const propInFront = pose === "fruits" || pose === "camera" || pose === "book" || pose === "phone" || pose === "heart";
   return (
     <svg viewBox="0 0 200 220" className={className} role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
       {title && <title>{title}</title>}

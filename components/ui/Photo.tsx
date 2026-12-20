@@ -19,19 +19,23 @@ export function Photo({
   priority?: boolean;
 }) {
   return (
-    <picture className="contents">
-      {photo.webpSrcSet && <source type="image/webp" srcSet={photo.webpSrcSet} sizes={sizes} />}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={photo.src}
-        width={photo.width}
-        height={photo.height}
-        alt={alt}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        decoding="async"
-        className={className}
-      />
-    </picture>
+    <>
+      <picture className="contents">
+        {photo.webpSrcSet && <source type="image/webp" srcSet={photo.webpSrcSet} sizes={sizes} />}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={photo.src}
+          width={photo.width}
+          height={photo.height}
+          alt={alt}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          decoding="async"
+          className={className}
+        />
+      </picture>
+      {/* Версия для слабовидящих с выключенными изображениями: вместо фото — его описание (обычно скрыто). */}
+      <span className="a11y-alt">{alt}</span>
+    </>
   );
 }

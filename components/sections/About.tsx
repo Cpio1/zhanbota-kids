@@ -104,7 +104,7 @@ export function About({ photo }: { photo: ImageAsset | null }) {
                   delay={0.05 * i}
                   className={`relative isolate flex flex-col items-center justify-center px-4 text-center ${s.offset} ${
                     i % 2 === 1 ? "translate-y-3 sm:translate-y-0" : ""
-                  } h-[128px] lg:h-[clamp(100px,17vh,146px)]`}
+                  } a11y-auto-h h-[128px] lg:h-[clamp(100px,17vh,146px)]`}
                 >
                   <ShapeBg shape={s.shape} fill={s.fill} />
                   <span

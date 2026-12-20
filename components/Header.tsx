@@ -9,16 +9,18 @@ import { scrollToSection, useUi } from "@/lib/ui";
 import { LANGS, SITE, type Lang } from "@/lib/site";
 import type { SectionId } from "@/locales/dictionary";
 import { LogoMark } from "./ui/LogoMark";
+import { AccessibilityMenuButton, AccessibilityPanel, AccessibilityToggle } from "./AccessibilityPanel";
 import { WhatsAppIcon } from "./ui/BrandIcons";
 import { Cloud, Star } from "./decor/Decor";
 
-export const NAV_IDS: SectionId[] = ["about", "groups", "nutrition", "gallery", "documents", "contacts"];
+export const NAV_IDS: SectionId[] = ["about", "groups", "nutrition", "gallery", "parents", "documents", "contacts"];
 
 const NAV_COLORS: Record<SectionId, string> = {
   about: "#F5B041",
   groups: "#67C8C7",
   nutrition: "#E99560",
   gallery: "#91D5F5",
+  parents: "#E99560",
   documents: "#8CCB87",
   contacts: "#F5B041",
 };
@@ -154,7 +156,8 @@ export function Header({ page = "home" }: { page?: PageId }) {
           scrolled || menuOpen ? "bg-cream/95 shadow-[0_6px_24px_-12px_rgba(52,69,74,0.35)] backdrop-blur-md" : "bg-cream/80 backdrop-blur-sm"
         }`}
       >
-        <div className="container-zh flex h-[60px] items-center justify-between gap-3 lg:h-[68px]">
+        <AccessibilityPanel />
+        <div className="a11y-header-row container-zh flex h-[60px] items-center justify-between gap-2 sm:gap-3 lg:h-[68px] lg:px-6 xl:px-10">
           <a href={sectionHref("top", page)} onClick={go("top")} aria-label={t.header.home} className="group flex shrink-0 items-center gap-2.5">
             <span className="transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-[-8deg] group-hover:scale-110">
               <LogoMark className="h-10 w-10 lg:h-11 lg:w-11" />
@@ -165,7 +168,7 @@ export function Header({ page = "home" }: { page?: PageId }) {
             </span>
           </a>
 
-          <nav aria-label={t.header.navLabel} className="hidden lg:block">
+          <nav aria-label={t.header.navLabel} className="a11y-nav hidden lg:block">
             <ul className="flex items-center gap-0.5 xl:gap-1">
               {NAV_IDS.map((id) => {
                 const on = active === id;
@@ -175,7 +178,7 @@ export function Header({ page = "home" }: { page?: PageId }) {
                       href={sectionHref(id, page)}
                       onClick={go(id)}
                       aria-current={on ? "true" : undefined}
-                      className={`relative block rounded-full px-3 py-2 text-[0.95rem] font-extrabold transition-colors xl:px-4 ${on ? "text-ink" : "text-ink-soft hover:text-ink"}`}
+                      className={`relative block whitespace-nowrap rounded-full px-2 py-2 text-[0.9rem] font-extrabold transition-colors xl:px-3 2xl:text-[0.95rem] ${on ? "text-ink" : "text-ink-soft hover:text-ink"}`}
                     >
                       {on && (
                         <motion.span
@@ -193,10 +196,10 @@ export function Header({ page = "home" }: { page?: PageId }) {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <a
               href={SITE.phoneHref}
-              className="hidden items-center gap-2 rounded-full px-3 py-2 text-[0.95rem] font-extrabold text-ink transition-colors hover:bg-white/70 xl:flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-extrabold text-ink transition-colors hover:bg-white/70 min-[1360px]:flex"
             >
               <Phone className="h-4 w-4 text-teal-deep" aria-hidden="true" />
               {SITE.phone}
@@ -206,6 +209,9 @@ export function Header({ page = "home" }: { page?: PageId }) {
             </div>
             <div className="lg:hidden">
               <LangSwitch compact />
+            </div>
+            <div className="hidden min-[372px]:block">
+              <AccessibilityToggle />
             </div>
             <button
               type="button"
@@ -274,6 +280,7 @@ export function Header({ page = "home" }: { page?: PageId }) {
                 ))}
               </ul>
               <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                <AccessibilityMenuButton onDone={() => setMenuOpen(false)} />
                 <a href={SITE.phoneHref} className="btn-zh bg-sun text-ink">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                   {SITE.phone}

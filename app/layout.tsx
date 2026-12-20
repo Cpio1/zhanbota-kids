@@ -4,6 +4,7 @@ import { ClipDefs } from "@/components/decor/shapes";
 import { assetUrl } from "@/lib/asset";
 import { LANG_STORAGE_KEY } from "@/lib/site";
 import { SITE_URL } from "@/lib/site-url";
+import { A11Y_HEAD_SCRIPT } from "@/lib/a11y-config";
 import { DICTIONARIES } from "@/locales/dictionary";
 import "./globals.css";
 
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="kk" className={nunito.variable} style={{ colorScheme: "only light" }} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: langScript }} />
+        <script dangerouslySetInnerHTML={{ __html: A11Y_HEAD_SCRIPT }} />
       </head>
       <body className="bg-cream text-ink">
         <ClipDefs />

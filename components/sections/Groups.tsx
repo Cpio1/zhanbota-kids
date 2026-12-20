@@ -49,7 +49,7 @@ function GroupShape({ g, index }: { g: GroupConfig; index: number }) {
     <Reveal
       as="li"
       delay={0.08 * index}
-      className={`relative isolate flex flex-col px-[clamp(34px,11%,52px)] pb-10 pt-11 lg:h-[clamp(250px,43vh,350px)] lg:justify-center lg:pb-[clamp(24px,4.6vh,44px)] lg:pt-[clamp(28px,5vh,48px)] ${th.offset}`}
+      className={`a11y-auto-h relative isolate flex flex-col px-[clamp(34px,11%,52px)] pb-10 pt-11 lg:h-[clamp(250px,43vh,350px)] lg:justify-center lg:pb-[clamp(24px,4.6vh,44px)] lg:pt-[clamp(28px,5vh,48px)] ${th.offset}`}
     >
       <ShapeBg shape={th.shape} fill={th.fill} stroke={th.stroke} strokeDash />
       <div className="flex items-start justify-between gap-3">

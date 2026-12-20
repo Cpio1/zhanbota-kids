@@ -61,7 +61,7 @@ export function WhatsAppFloat() {
       {!hidden && (
         <motion.div
           key="wa"
-          className="fixed bottom-[calc(16px+env(safe-area-inset-bottom))] right-3 z-40 flex flex-col items-end sm:right-5 lg:bottom-6 lg:right-[18px]"
+          className="a11y-fixed-ui fixed bottom-[calc(16px+env(safe-area-inset-bottom))] right-3 z-40 flex flex-col items-end sm:right-5 lg:bottom-6 lg:right-[18px]"
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.6 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.6 }}
@@ -70,7 +70,7 @@ export function WhatsAppFloat() {
           <AnimatePresence>
             {bubble && (
               <motion.div
-                className="relative mb-2.5 mr-1 flex max-w-[180px] items-start gap-1.5 rounded-[22px_22px_6px_22px] bg-white py-2 pl-3.5 pr-2 text-[0.84rem] font-extrabold leading-snug text-ink shadow-[0_10px_26px_-10px_rgba(52,69,74,0.5)]"
+                className="a11y-hide relative mb-2.5 mr-1 flex max-w-[180px] items-start gap-1.5 rounded-[22px_22px_6px_22px] bg-white py-2 pl-3.5 pr-2 text-[0.84rem] font-extrabold leading-snug text-ink shadow-[0_10px_26px_-10px_rgba(52,69,74,0.5)]"
                 initial={{ opacity: 0, y: 8, scale: 0.85 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 6, scale: 0.9 }}

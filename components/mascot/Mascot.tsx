@@ -5,7 +5,7 @@ import { preload } from "react-dom";
 import { CamelSvg, type Pose } from "./CamelSvg";
 
 /** Имя PNG-файла в public/images/mascots для каждого раздела. */
-export type MascotSlot = "hero" | "about" | "groups" | "nutrition" | "gallery" | "documents" | "contacts";
+export type MascotSlot = "hero" | "about" | "groups" | "nutrition" | "gallery" | "parents" | "documents" | "contacts";
 
 const POSE_BY_SLOT: Record<MascotSlot, Pose> = {
   hero: "greet",
@@ -13,6 +13,7 @@ const POSE_BY_SLOT: Record<MascotSlot, Pose> = {
   groups: "blocks",
   nutrition: "fruits",
   gallery: "camera",
+  parents: "heart",
   documents: "book",
   contacts: "phone",
 };
@@ -38,7 +39,7 @@ export function Mascot({ slot, alt, className = "" }: { slot: MascotSlot; alt: s
   if (src) preload(src, { as: "image", fetchPriority: isHero ? "high" : "low" });
 
   return (
-    <div className={`pointer-events-none select-none ${className}`} style={{ transformOrigin: "50% 100%" }}>
+    <div data-mascot="" className={`pointer-events-none select-none ${className}`} style={{ transformOrigin: "50% 100%" }}>
       <div className="animate-bob">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element

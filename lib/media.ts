@@ -106,7 +106,7 @@ export function getAboutImage(): ImageAsset | null {
   return f ? readImage(f) : null;
 }
 
-export const MASCOT_FILES = ["hero", "about", "groups", "nutrition", "gallery", "documents", "contacts"] as const;
+export const MASCOT_FILES = ["hero", "about", "groups", "nutrition", "gallery", "parents", "documents", "contacts"] as const;
 export type MascotName = (typeof MASCOT_FILES)[number];
 
 /** PNG-маскоты с прозрачным фоном из public/images/mascots/<имя>.png. */
