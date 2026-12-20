@@ -24,6 +24,8 @@ export function WhatsAppFloat() {
   useEffect(() => {
     const ids = ["top", "contacts", "site-footer"];
     const els = ids.map((id) => document.getElementById(id)).filter((e): e is HTMLElement => !!e);
+    // На страницах без первого экрана (например, «Все фотографии») кнопка видна сразу.
+    if (!document.getElementById("top")) setBlocked((prev) => ({ ...prev, top: false }));
     const io = new IntersectionObserver(
       (entries) => {
         setBlocked((prev) => {

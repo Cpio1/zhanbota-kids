@@ -1,6 +1,7 @@
 import { I18nProvider } from "@/lib/i18n";
 import { UiProvider } from "@/lib/ui";
-import { getAboutImage, getGalleryPhotos, getHeroImage, getHeroVideo, getMascots } from "@/lib/media";
+import { getAboutImage, getGalleryItems, getHeroImage, getHeroVideo, getMascots } from "@/lib/media";
+import { SECTION_PHOTOS } from "@/config/gallery";
 import { MascotProvider } from "@/components/mascot/Mascot";
 import { Header } from "@/components/Header";
 import { SkipLink } from "@/components/SkipLink";
@@ -20,7 +21,8 @@ export default function Page() {
   const heroImage = getHeroImage();
   const heroVideo = getHeroVideo();
   const aboutImage = getAboutImage();
-  const gallery = getGalleryPhotos();
+  const gallery = getGalleryItems();
+  const mealPhoto = gallery.find((p) => p.name === SECTION_PHOTOS.nutrition) ?? null;
   const mascots = getMascots();
 
   return (
@@ -33,7 +35,7 @@ export default function Page() {
             <Hero image={heroImage} video={heroVideo} />
             <About photo={aboutImage} />
             <Groups />
-            <Nutrition />
+            <Nutrition photo={mealPhoto} />
             <Gallery photos={gallery} />
             <Documents />
             <Contacts />

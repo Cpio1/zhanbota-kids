@@ -21,15 +21,19 @@ function readStoredLang(): Lang | null {
   }
 }
 
+export type PageId = "home" | "gallery";
+
 /** Синхронизирует <html lang>, <title> и meta description с выбранным языком. */
-function applyDocumentLang(lang: Lang) {
+function applyDocumentLang(lang: Lang, page: PageId) {
   const t = DICTIONARIES[lang];
+  const title = page === "gallery" ? t.galleryPage.metaTitle : t.meta.title;
+  const description = page === "gallery" ? t.galleryPage.metaDescription : t.meta.description;
   const root = document.documentElement;
   root.lang = lang;
-  document.title = t.meta.title;
-  document.querySelector('meta[name="description"]')?.setAttribute("content", t.meta.description);
-  document.querySelector('meta[property="og:title"]')?.setAttribute("content", t.meta.title);
-  document.querySelector('meta[property="og:description"]')?.setAttribute("content", t.meta.description);
+  document.title = title;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
   document.querySelector('meta[property="og:locale"]')?.setAttribute("content", lang === "kk" ? "kk_KZ" : "ru_RU");
 }
 
@@ -38,7 +42,7 @@ function applyDocumentLang(lang: Lang) {
  * Язык браузера, геолокация и системные настройки не учитываются.
  * Выбор пользователя сохраняется в localStorage.
  */
-export function I18nProvider({ children }: { children: React.ReactNode }) {
+export function I18nProvider({ children, page = "home" }: { children: React.ReactNode; page?: PageId }) {
   const [lang, setLangState] = useState<Lang>(DEFAULT_LANG);
 
   useEffect(() => {
@@ -47,16 +51,16 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    applyDocumentLang(lang);
+    applyDocumentLang(lang, page);
     // Next.js может переустановить <title> из metadata после гидратации — повторяем чуть позже.
-    const retry = window.setTimeout(() => applyDocumentLang(lang), 400);
+    const retry = window.setTimeout(() => applyDocumentLang(lang, page), 400);
     // Перевод применён — показываем страницу (см. inline-скрипт в layout.tsx).
     const id = requestAnimationFrame(() => document.documentElement.classList.remove("lang-pending"));
     return () => {
       cancelAnimationFrame(id);
       window.clearTimeout(retry);
     };
-  }, [lang]);
+  }, [lang, page]);
 
   const setLang = useCallback((next: Lang) => {
     setLangState(next);

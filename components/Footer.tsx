@@ -1,19 +1,24 @@
 "use client";
 
 import { ArrowUp, Phone, Mail } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type PageId } from "@/lib/i18n";
 import { scrollToSection } from "@/lib/ui";
 import { SITE } from "@/lib/site";
-import { NAV_IDS } from "./Header";
+import { NAV_IDS, sectionHref } from "./Header";
 import { LogoMark } from "./ui/LogoMark";
 import { InstagramIcon, WhatsAppIcon } from "./ui/BrandIcons";
 import { Mountains, OrnamentBand, WaveEdge } from "./decor/Decor";
 
-export function Footer() {
+export function Footer({ page = "home" }: { page?: PageId }) {
   const { t, lang } = useI18n();
   const year = new Date().getFullYear();
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
+    // «Наверх» всегда прокручивает текущую страницу; ссылки разделов на других страницах ведут на главную.
+    if (page !== "home" && id !== "top") {
+      window.location.href = sectionHref(id, page);
+      return;
+    }
     scrollToSection(id);
   };
   return (
@@ -23,7 +28,12 @@ export function Footer() {
       <div className="container-zh pb-[calc(28px+env(safe-area-inset-bottom))] pt-14 lg:pt-16">
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr_1fr] lg:items-start">
           <div>
-            <a href="#top" onClick={go("top")} className="inline-flex items-center gap-2.5" aria-label={t.header.home}>
+            <a
+              href={sectionHref("top", page)}
+              onClick={page === "home" ? go("top") : undefined}
+              className="inline-flex items-center gap-2.5"
+              aria-label={t.header.home}
+            >
               <LogoMark className="h-11 w-11" />
               <span className="text-[1.45rem] font-black">{SITE.name}</span>
             </a>
@@ -34,7 +44,7 @@ export function Footer() {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-[0.95rem] font-extrabold">
               {NAV_IDS.map((id) => (
                 <li key={id}>
-                  <a href={`#${id}`} onClick={go(id)} className="text-white/90 transition-colors hover:text-sun">
+                  <a href={sectionHref(id, page)} onClick={go(id)} className="text-white/90 transition-colors hover:text-sun">
                     {t.nav[id]}
                   </a>
                 </li>

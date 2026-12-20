@@ -1,13 +1,14 @@
 "use client";
 
-import { Camera, Heart, MessagesSquare, BookOpen, Sprout } from "lucide-react";
+import { Heart, MessagesSquare, BookOpen, Sprout } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import type { ImageAsset } from "@/lib/media";
 import { Mascot } from "@/components/mascot/Mascot";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { ShapeBg, type ShapeName } from "@/components/decor/shapes";
-import { Butterfly, Cloud, Flower, Ornament, Sparkle, Star } from "@/components/decor/Decor";
+import { Photo } from "@/components/ui/Photo";
+import { Butterfly, Cloud, Flower, Sparkle, Star } from "@/components/decor/Decor";
 
 type StatKey = "places" | "groups" | "meals" | "lang" | "hours" | "type";
 
@@ -53,17 +54,8 @@ export function About({ photo }: { photo: ImageAsset | null }) {
           <Reveal className="relative aspect-[0.92/1]">
             <div className="clip-drop absolute -left-[6%] -top-[4%] h-[104%] w-[96%] rotate-[-8deg] bg-peach-soft" aria-hidden="true" />
             <div className="clip-arch absolute inset-[4%] overflow-hidden bg-cream shadow-xl">
-              {photo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={photo.src} width={photo.width} height={photo.height} alt={t.about.photoAlt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_30%_25%,#fff_0,#fff4dc_55%,#fde7b8_100%)] px-8 text-center">
-                  <span className="clip-flower flex h-16 w-16 items-center justify-center bg-sun">
-                    <Camera className="h-7 w-7 text-ink" aria-hidden="true" />
-                  </span>
-                  <p className="text-[0.95rem] font-extrabold text-ink-soft">{t.about.photoSoon}</p>
-                  <Ornament className="w-14 opacity-70" color="#e99560" />
-                </div>
+              {photo && (
+                <Photo photo={photo} alt={t.about.photoAlt} sizes="(min-width: 1024px) 480px, 340px" className="h-full w-full object-cover" />
               )}
             </div>
             <div className="pointer-events-none absolute inset-[4%] clip-arch shadow-[inset_0_0_0_6px_rgba(255,255,255,0.7)]" aria-hidden="true" />

@@ -19,8 +19,9 @@ npm run build      # статический сайт в папке out/
 | Группы (названия, возраст) | `config/groups.ts` |
 | Документы (PDF / Google Drive) | `config/documents.ts` (PDF кладите в `public/docs/`) |
 | Все тексты KZ / RU | `locales/dictionary.ts` |
-| Фото и видео первого экрана, фото «О нас» | `public/images/hero/` (см. README там) |
-| Галерея | `public/images/gallery/` |
+| Фото первого экрана и «О нас» (`main-page`, `main-page2`) | `public/images/gallery/` или `public/images/hero/` |
+| Галерея (фото), подписи и категории | `public/images/gallery/` и `config/gallery.ts` (см. README там) |
+| Ссылка на папку документов (Google Drive) | `config/documents.ts` → `DOCUMENTS_FOLDER_URL` |
 | PNG-маскоты | `public/images/mascots/` (см. README там) |
 
 Медиафайлы находятся автоматически при сборке: положите файл и пересоберите сайт, код менять не нужно.

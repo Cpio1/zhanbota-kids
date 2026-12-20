@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Phone, X } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type PageId } from "@/lib/i18n";
+import { BASE_PATH } from "@/lib/asset";
 import { scrollToSection, useUi } from "@/lib/ui";
 import { LANGS, SITE, type Lang } from "@/lib/site";
 import type { SectionId } from "@/locales/dictionary";
@@ -21,6 +22,12 @@ const NAV_COLORS: Record<SectionId, string> = {
   documents: "#8CCB87",
   contacts: "#F5B041",
 };
+
+/** Ссылка на раздел: на главной — якорь, на других страницах — переход на главную к разделу. */
+export function sectionHref(id: string, page: PageId): string {
+  if (page === "home") return `#${id}`;
+  return id === "top" ? `${BASE_PATH}/` : `${BASE_PATH}/#${id}`;
+}
 
 /** Активный раздел по положению прокрутки (раздел, верх которого прошёл линию под шапкой). */
 function useActiveSection(headerH: number) {
@@ -83,13 +90,14 @@ export function LangSwitch({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export function Header() {
+export function Header({ page = "home" }: { page?: PageId }) {
   const { t } = useI18n();
   const { menuOpen, setMenuOpen } = useUi();
   const ref = useRef<HTMLElement>(null);
   const [headerH, setHeaderH] = useState(64);
   const [scrolled, setScrolled] = useState(false);
-  const active = useActiveSection(headerH);
+  const scrollActive = useActiveSection(headerH);
+  const active: SectionId | null = page === "gallery" ? "gallery" : scrollActive;
 
   // Реальная высота шапки → CSS-переменная --header-h (используется scroll-padding-top и высотой секций).
   useEffect(() => {
@@ -131,8 +139,9 @@ export function Header() {
   }, [menuOpen, setMenuOpen]);
 
   const go = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
     setMenuOpen(false);
+    if (page !== "home") return; // обычный переход на главную страницу к разделу
+    e.preventDefault();
     // Ждём закрытия меню (снятие блокировки прокрутки), затем прокручиваем.
     requestAnimationFrame(() => scrollToSection(id));
   };
@@ -146,7 +155,7 @@ export function Header() {
         }`}
       >
         <div className="container-zh flex h-[60px] items-center justify-between gap-3 lg:h-[68px]">
-          <a href="#top" onClick={go("top")} aria-label={t.header.home} className="group flex shrink-0 items-center gap-2.5">
+          <a href={sectionHref("top", page)} onClick={go("top")} aria-label={t.header.home} className="group flex shrink-0 items-center gap-2.5">
             <span className="transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:rotate-[-8deg] group-hover:scale-110">
               <LogoMark className="h-10 w-10 lg:h-11 lg:w-11" />
             </span>
@@ -163,7 +172,7 @@ export function Header() {
                 return (
                   <li key={id}>
                     <a
-                      href={`#${id}`}
+                      href={sectionHref(id, page)}
                       onClick={go(id)}
                       aria-current={on ? "true" : undefined}
                       className={`relative block rounded-full px-3 py-2 text-[0.95rem] font-extrabold transition-colors xl:px-4 ${on ? "text-ink" : "text-ink-soft hover:text-ink"}`}
@@ -252,7 +261,7 @@ export function Header() {
                     transition={{ delay: 0.04 * i + 0.05, duration: 0.3 }}
                   >
                     <a
-                      href={`#${id}`}
+                      href={sectionHref(id, page)}
                       onClick={go(id)}
                       aria-current={active === id ? "true" : undefined}
                       className="flex min-h-[54px] items-center gap-3 rounded-[28px_40px_32px_44px] bg-white/80 px-5 text-[1.15rem] font-black text-ink shadow-[0_4px_0_rgba(52,69,74,0.06)] active:scale-[0.98]"

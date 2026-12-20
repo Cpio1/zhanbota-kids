@@ -3,6 +3,7 @@ import { Nunito } from "next/font/google";
 import { ClipDefs } from "@/components/decor/shapes";
 import { assetUrl } from "@/lib/asset";
 import { LANG_STORAGE_KEY } from "@/lib/site";
+import { SITE_URL } from "@/lib/site-url";
 import { DICTIONARIES } from "@/locales/dictionary";
 import "./globals.css";
 
@@ -15,12 +16,7 @@ const nunito = Nunito({
 });
 
 const kk = DICTIONARIES.kk;
-// Абсолютный адрес сайта для Open Graph: задаётся вручную (NEXT_PUBLIC_SITE_URL),
-// автоматически на GitHub Pages (workflow) и на Vercel (VERCEL_PROJECT_PRODUCTION_URL).
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "")
-).replace(/\/+$/, "");
+const siteUrl = SITE_URL;
 // siteUrl — полный адрес сайта (уже включает подпапку GitHub Pages), поэтому путь без basePath.
 const ogImages = siteUrl ? [{ url: "og-image.png", width: 1200, height: 630, alt: "Жанбота" }] : undefined;
 

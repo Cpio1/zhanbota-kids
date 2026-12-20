@@ -1,10 +1,10 @@
 "use client";
 
-import { BadgeCheck, ExternalLink, FileText, FileSignature, Files, Landmark, ScrollText, Hourglass } from "lucide-react";
+import { BadgeCheck, ExternalLink, FolderOpen, FileText, FileSignature, Files, Landmark, ScrollText, Hourglass } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { assetUrl } from "@/lib/asset";
 import { SITE } from "@/lib/site";
-import { DOCUMENTS, type DocumentCategory } from "@/config/documents";
+import { DOCUMENTS, DOCUMENTS_FOLDER_URL, type DocumentCategory } from "@/config/documents";
 import { Mascot } from "@/components/mascot/Mascot";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -57,6 +57,20 @@ export function Documents() {
                 {t.documents.binLabel} {SITE.bin}
               </span>
             </p>
+          </Reveal>
+
+          <Reveal delay={0.15} className="mt-4 lg:mt-[clamp(10px,2.2vh,20px)]">
+            <a
+              href={DOCUMENTS_FOLDER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-zh group w-full bg-leaf text-ink shadow-[0_10px_22px_-12px_rgba(63,138,58,0.9)] sm:w-auto"
+            >
+              <FolderOpen className="h-5 w-5" aria-hidden="true" />
+              {t.documents.viewAll}
+              <ExternalLink className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              <span className="sr-only">({t.documents.newTab})</span>
+            </a>
           </Reveal>
         </div>
 

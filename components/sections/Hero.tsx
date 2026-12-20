@@ -9,24 +9,8 @@ import { SITE } from "@/lib/site";
 import type { ImageAsset, VideoAsset } from "@/lib/media";
 import { Mascot } from "@/components/mascot/Mascot";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
-import { Balloon, Butterfly, Cloud, Flower, Mountains, Sparkle, Star, Sun, Yurt } from "@/components/decor/Decor";
-
-/** Иллюстрация-заглушка вместо фото, пока main-page.png не добавлен (не выдаётся за фотографию). */
-function HeroScene({ label }: { label: string }) {
-  return (
-    <div role="img" aria-label={label} className="relative h-full w-full overflow-hidden bg-gradient-to-b from-sky-soft via-[#eaf7fd] to-cream">
-      <Cloud className="absolute left-[8%] top-[14%] w-[30%] animate-drift" />
-      <Cloud className="absolute left-[48%] top-[30%] w-[20%] animate-drift-slow" color="#fff" shade="#d8f0fc" />
-      <Mountains className="absolute inset-x-0 bottom-[16%] h-[42%] w-full" />
-      <div className="absolute inset-x-0 bottom-0 h-[22%] bg-leaf" />
-      <Yurt className="absolute bottom-[12%] left-[36%] w-[36%]" />
-      <Yurt className="absolute bottom-[17%] left-[12%] w-[18%] opacity-90" />
-      <Flower className="absolute bottom-[6%] left-[10%] w-[8%]" />
-      <Flower className="absolute bottom-[8%] right-[14%] w-[7%]" petal="#91d5f5" />
-      <Flower className="absolute bottom-[3%] right-[30%] w-[6%]" petal="#ffffff" />
-    </div>
-  );
-}
+import { Photo } from "@/components/ui/Photo";
+import { Balloon, Butterfly, Cloud, Mountains, Sparkle, Star, Sun } from "@/components/decor/Decor";
 
 function HeroMedia({ image, video }: { image: ImageAsset | null; video: VideoAsset | null }) {
   const { t } = useI18n();
@@ -69,19 +53,8 @@ function HeroMedia({ image, video }: { image: ImageAsset | null; video: VideoAss
             <source src={video.src} type={video.mime} />
           </video>
         ) : image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt={t.hero.photoAlt}
-            fetchPriority="high"
-            decoding="async"
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <HeroScene label={t.hero.illustrationAlt} />
-        )}
+          <Photo photo={image} alt={t.hero.photoAlt} sizes="(min-width: 1024px) 560px, 88vw" priority className="h-full w-full object-cover" />
+        ) : null}
       </div>
       {video && (
         <button

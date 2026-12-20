@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { Info, UtensilsCrossed } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import type { GalleryItem } from "@/lib/media";
+import { Photo } from "@/components/ui/Photo";
 import { Mascot } from "@/components/mascot/Mascot";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionTitle } from "@/components/ui/SectionTitle";
@@ -46,7 +48,21 @@ function Plate({ i, size = "md" }: { i: number; size?: "sm" | "md" }) {
   );
 }
 
-export function Nutrition() {
+/** Настоящее фото обеда в фигурной рамке (волнистая карточка с цветной «тенью»). */
+function MealPhoto({ photo }: { photo: GalleryItem }) {
+  const { t, lang } = useI18n();
+  return (
+    <Reveal delay={0.2} className="relative mt-6 aspect-[16/9] w-full max-w-[440px] lg:mt-[clamp(14px,3vh,28px)] lg:h-[clamp(130px,24vh,230px)] lg:w-auto lg:max-w-full">
+      <div className="clip-wavy absolute inset-0 translate-x-2 translate-y-2.5 bg-peach-soft" aria-hidden="true" />
+      <div className="clip-wavy absolute inset-0 overflow-hidden bg-white">
+        <Photo photo={photo} alt={photo.alt?.[lang] ?? t.nutrition.title} sizes="(min-width: 1024px) 420px, 92vw" className="h-full w-full object-cover" />
+      </div>
+      <Sparkle className="absolute -right-[3%] -top-[6%] w-[7%] min-w-4 animate-twinkle" color="#f5b041" />
+    </Reveal>
+  );
+}
+
+export function Nutrition({ photo }: { photo: GalleryItem | null }) {
   const { t } = useI18n();
   // Пять тарелок по кругу вокруг верблюжонка (углы в градусах).
   const angles = [-90, -18, 54, 126, 198];
@@ -84,6 +100,7 @@ export function Nutrition() {
               {t.nutrition.note}
             </p>
           </Reveal>
+          {photo && <MealPhoto photo={photo} />}
         </div>
 
         {/* Десктоп: пять тарелок по кругу */}
