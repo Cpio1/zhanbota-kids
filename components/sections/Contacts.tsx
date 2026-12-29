@@ -122,10 +122,11 @@ export function Contacts() {
 
           <div className="mt-5 lg:hidden">{actionsGrid}</div>
 
-          <Reveal delay={0.08} className="relative isolate mt-5 px-5 py-6 sm:px-7 lg:mt-[clamp(12px,2.6vh,24px)] lg:py-[clamp(18px,3.4vh,30px)]">
+          {/* Волны подложки растут вместе с карточкой, поэтому отступы сверху и снизу — доли её высоты (fr), а не px. */}
+          <Reveal delay={0.08} className="relative isolate -mx-6 mt-5 grid grid-cols-1 grid-rows-[13fr_74fr_13fr] px-11 sm:-mx-10 sm:grid-rows-[15fr_70fr_15fr] sm:px-[68px] lg:mt-[clamp(12px,2.6vh,24px)]">
             <ShapeBg shape="wavyCard" fill="#ffffff" />
-            <OrnamentBand className="absolute -top-2 right-8 h-4 w-28 opacity-80" color="#67c8c7" />
-            <dl className="grid gap-x-5 gap-y-3 sm:grid-cols-2 lg:gap-y-[clamp(8px,1.5vh,14px)]">
+            <OrnamentBand className="absolute -top-2 right-14 h-4 w-28 sm:right-[72px] opacity-80" color="#67c8c7" />
+            <dl className="row-start-2 grid gap-x-5 gap-y-3 sm:grid-cols-2 lg:gap-y-[clamp(8px,1.5vh,14px)]">
               {rows.map(({ icon: Icon, label, value, href, phones, external, wide, color }) => (
                 <div key={label} className={`flex min-w-0 items-start gap-3 ${wide ? "sm:col-span-2" : ""}`}>
                   <span className="clip-blob-b flex h-9 w-9 shrink-0 items-center justify-center" style={{ background: color }}>
