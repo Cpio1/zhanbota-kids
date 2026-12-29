@@ -57,20 +57,20 @@ function MapBox() {
 export function Contacts() {
   const { t, lang } = useI18n();
   const L = t.contacts.labels;
-  const rows: { icon: typeof Phone; label: string; value: string; href?: string; external?: boolean; wide?: boolean; color: string }[] = [
+  const rows: { icon: typeof Phone; label: string; value: string; href?: string; phones?: typeof SITE.phones; external?: boolean; wide?: boolean; color: string }[] = [
     { icon: Building2, label: L.org, value: SITE.legalName[lang], color: "#F5B041" },
     { icon: Hash, label: L.bin, value: SITE.bin, color: "#8CCB87" },
     { icon: UserRound, label: L.director, value: SITE.director[lang], wide: true, color: "#67C8C7" },
     { icon: MapPin, label: L.address, value: SITE.address[lang], href: MAP_LINKS.twoGis, external: true, wide: true, color: "#E99560" },
     { icon: Clock, label: L.hours, value: t.contacts.hours, color: "#91D5F5" },
     { icon: Wallet, label: L.price, value: t.contacts.price, color: "#8CCB87" },
-    { icon: Phone, label: L.phone, value: SITE.phone, href: SITE.phoneHref, color: "#F5B041" },
+    { icon: Phone, label: L.phone, value: "", phones: SITE.phones, color: "#F5B041" },
     { icon: InstagramIcon as unknown as typeof Phone, label: L.instagram, value: SITE.instagramHandle, href: SITE.instagram, external: true, color: "#E99560" },
     { icon: Mail, label: L.email, value: SITE.email, href: `mailto:${SITE.email}`, wide: true, color: "#67C8C7" },
   ];
 
   const actions = [
-    { href: SITE.phoneHref, label: t.contacts.call, icon: <Phone className="h-5 w-5" aria-hidden="true" />, cls: "bg-sun text-ink" },
+    { href: `tel:${SITE.phones[0].tel}`, label: t.contacts.call, icon: <Phone className="h-5 w-5" aria-hidden="true" />, cls: "bg-sun text-ink" },
     { href: SITE.whatsapp, label: t.contacts.whatsapp, icon: <WhatsAppIcon className="h-5 w-5" />, cls: "bg-wa text-white", ext: true },
     {
       href: SITE.instagram,
@@ -126,7 +126,7 @@ export function Contacts() {
             <ShapeBg shape="wavyCard" fill="#ffffff" />
             <OrnamentBand className="absolute -top-2 right-8 h-4 w-28 opacity-80" color="#67c8c7" />
             <dl className="grid gap-x-5 gap-y-3 sm:grid-cols-2 lg:gap-y-[clamp(8px,1.5vh,14px)]">
-              {rows.map(({ icon: Icon, label, value, href, external, wide, color }) => (
+              {rows.map(({ icon: Icon, label, value, href, phones, external, wide, color }) => (
                 <div key={label} className={`flex min-w-0 items-start gap-3 ${wide ? "sm:col-span-2" : ""}`}>
                   <span className="clip-blob-b flex h-9 w-9 shrink-0 items-center justify-center" style={{ background: color }}>
                     <Icon className="h-4 w-4 text-ink" aria-hidden="true" />
@@ -134,7 +134,17 @@ export function Contacts() {
                   <div className="min-w-0">
                     <dt className="text-[0.72rem] font-extrabold uppercase tracking-wide text-ink-soft">{label}</dt>
                     <dd className="break-words text-[0.95rem] font-extrabold leading-snug text-ink">
-                      {href ? (
+                      {phones ? (
+                        phones.map((p) => (
+                          <a
+                            key={p.tel}
+                            href={`tel:${p.tel}`}
+                            className="block w-fit whitespace-nowrap underline decoration-sun decoration-2 underline-offset-4 transition-colors hover:text-teal-deep not-first:mt-1.5"
+                          >
+                            {p.label}
+                          </a>
+                        ))
+                      ) : href ? (
                         <a
                           href={href}
                           {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

@@ -7,7 +7,7 @@ export function JsonLd({ image }: { image?: string }) {
     "@type": "Preschool",
     name: "Жанбота",
     alternateName: [SITE.legalName.kk, SITE.legalName.ru],
-    telephone: "+77013197081",
+    telephone: SITE.phones.map((p) => p.tel),
     email: SITE.email,
     sameAs: [SITE.instagram],
     ...(image && { image }),

@@ -11,9 +11,12 @@ export const SITE = {
     kk: "Алматы қаласы, Алатау ауданы, Алғабас шағын ауданы, Мухитдинов көшесі, 71",
     ru: "г. Алматы, Алатауский район, мкр. Алгабас, ул. Мухитдинова, 71",
   },
-  phone: "+7 701 319 70 81",
-  phoneHref: "tel:+77013197081",
-  whatsapp: "https://wa.me/77013197081",
+  /** Первый номер — основной: на него ведут кнопка «Позвонить» и WhatsApp. */
+  phones: [
+    { label: "+7 777 245 54 28", tel: "+77772455428" },
+    { label: "+7 702 728 89 95", tel: "+77027288995" },
+  ],
+  whatsapp: "https://wa.me/77772455428",
   instagram: "https://www.instagram.com/zhanbotabalabakshasy/",
   instagramHandle: "@zhanbotabalabakshasy",
   email: "arzygulzhanbota@gmail.com",

@@ -197,13 +197,18 @@ export function Header({ page = "home" }: { page?: PageId }) {
           </nav>
 
           <div className="flex items-center gap-1.5 sm:gap-2">
-            <a
-              href={SITE.phoneHref}
-              className="hidden items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-[0.95rem] font-extrabold text-ink transition-colors hover:bg-white/70 min-[1360px]:flex"
-            >
-              <Phone className="h-4 w-4 text-teal-deep" aria-hidden="true" />
-              {SITE.phone}
-            </a>
+            <div className="hidden flex-col min-[1360px]:flex">
+              {SITE.phones.map((p) => (
+                <a
+                  key={p.tel}
+                  href={`tel:${p.tel}`}
+                  className="flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-0.5 text-[0.9rem] font-extrabold leading-snug text-ink transition-colors hover:bg-white/70"
+                >
+                  <Phone className="h-4 w-4 text-teal-deep" aria-hidden="true" />
+                  {p.label}
+                </a>
+              ))}
+            </div>
             <div className="hidden lg:block">
               <LangSwitch />
             </div>
@@ -281,10 +286,12 @@ export function Header({ page = "home" }: { page?: PageId }) {
               </ul>
               <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
                 <AccessibilityMenuButton onDone={() => setMenuOpen(false)} />
-                <a href={SITE.phoneHref} className="btn-zh bg-sun text-ink">
-                  <Phone className="h-5 w-5" aria-hidden="true" />
-                  {SITE.phone}
-                </a>
+                {SITE.phones.map((p) => (
+                  <a key={p.tel} href={`tel:${p.tel}`} className="btn-zh bg-sun text-ink">
+                    <Phone className="h-5 w-5" aria-hidden="true" />
+                    {p.label}
+                  </a>
+                ))}
                 <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer" className="btn-zh bg-wa text-white">
                   <WhatsAppIcon className="h-5 w-5" />
                   {t.hero.whatsapp}

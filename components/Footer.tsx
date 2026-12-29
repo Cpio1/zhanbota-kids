@@ -52,9 +52,11 @@ export function Footer({ page = "home" }: { page?: PageId }) {
             </ul>
           </nav>
           <div className="grid gap-2 text-[0.95rem] font-bold">
-            <a href={SITE.phoneHref} className="inline-flex items-center gap-2 hover:text-sun">
-              <Phone className="h-4 w-4" aria-hidden="true" /> {SITE.phone}
-            </a>
+            {SITE.phones.map((p) => (
+              <a key={p.tel} href={`tel:${p.tel}`} className="inline-flex items-center gap-2 hover:text-sun">
+                <Phone className="h-4 w-4" aria-hidden="true" /> {p.label}
+              </a>
+            ))}
             <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 break-all hover:text-sun">
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" /> {SITE.email}
             </a>
