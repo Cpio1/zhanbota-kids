@@ -2,7 +2,6 @@ import type { Lang } from "@/lib/site";
 import { PARENTS } from "./parents";
 
 export type SectionId = "about" | "groups" | "nutrition" | "gallery" | "parents" | "documents" | "contacts";
-export type DocCategoryId = "registration" | "charter" | "permits" | "contracts" | "other";
 
 const kk = {
   meta: {
@@ -135,20 +134,9 @@ const kk = {
     kicker: "Құжаттар",
     title: "Ресми құжаттар",
     lead: "Балабақшаның ресми құжаттары осы бөлімде жарияланады. Құжаттар PDF форматында немесе бұлттық сілтеме арқылы ашылады.",
-    categories: {
-      registration: "Тіркеу құжаттары",
-      charter: "Жарғы",
-      permits: "Рұқсат беру құжаттары",
-      contracts: "Шарттар",
-      other: "Басқа ресми құжаттар",
-    } satisfies Record<DocCategoryId, string>,
-    soon: "Жақында қосылады",
-    viewAll: "Құжаттарды қарау",
+    folderTitle: "Балабақшаның құжаттары",
+    view: "Қарау",
     newTab: "Google Drive жаңа қойындыда ашылады",
-    open: "Ашу",
-    pdf: "PDF",
-    drive: "Google Drive",
-    link: "Сілтеме",
     note: "Құжаттар бойынша сұрақтарыңыз болса, бізге хабарласыңыз.",
     binLabel: "БСН",
     mascotAlt: "Ботақан кітап оқып отыр",
@@ -325,20 +313,9 @@ const ru: Dictionary = {
     kicker: "Документы",
     title: "Официальные документы",
     lead: "В этом разделе публикуются официальные документы детского сада. Документы открываются в формате PDF или по ссылке на облачное хранилище.",
-    categories: {
-      registration: "Регистрационные документы",
-      charter: "Устав",
-      permits: "Разрешительные документы",
-      contracts: "Договоры",
-      other: "Другая официальная документация",
-    },
-    soon: "Будет добавлено позднее",
-    viewAll: "Посмотреть документы",
+    folderTitle: "Документы детского сада",
+    view: "Посмотреть",
     newTab: "Google Drive откроется в новой вкладке",
-    open: "Открыть",
-    pdf: "PDF",
-    drive: "Google Drive",
-    link: "Ссылка",
     note: "Если у вас есть вопросы по документам, свяжитесь с нами.",
     binLabel: "БИН",
     mascotAlt: "Верблюжонок читает книгу",

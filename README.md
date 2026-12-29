@@ -17,7 +17,6 @@ npm run build      # статический сайт в папке out/
 |---|---|
 | Контакты, адрес, БИН, цена, координаты | `lib/site.ts` |
 | Группы (названия, возраст) | `config/groups.ts` |
-| Документы (PDF / Google Drive) | `config/documents.ts` (PDF кладите в `public/docs/`) |
 | Все тексты KZ / RU | `locales/dictionary.ts` |
 | Фото первого экрана и «О нас» (`main-page`, `main-page2`) | `public/images/gallery/` или `public/images/hero/` |
 | Галерея (фото), подписи и категории | `public/images/gallery/` и `config/gallery.ts` (см. README там) |
